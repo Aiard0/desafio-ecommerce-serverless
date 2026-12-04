@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1320" viewBox="0 0 2000 1320" role="img" aria-labelledby="title description">
+  <title id="title">Arquitetura Commerce Serverless AWS</title>
+  <desc id="description">Diagrama do fluxo da loja, autenticação, API, persistência, eventos, e-mails e alertas operacionais.</desc>
+  <defs>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#17324d" flood-opacity=".10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#65758b"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7357b8"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+      .title { fill: #15283e; font-size: 38px; font-weight: 750; letter-spacing: -.8px; }
+      .subtitle { fill: #526579; font-size: 19px; }
+      .eyebrow { fill: #60738a; font-size: 13px; font-weight: 750; letter-spacing: 2px; }
+      .card-title { fill: #182b40; font-size: 20px; font-weight: 720; }
+      .card-copy { fill: #526579; font-size: 15px; }
+      .badge-text { font-size: 13px; font-weight: 800; text-anchor: middle; }
+      .route-label { fill: #3c5066; font-size: 14px; font-weight: 700; }
+      .note { fill: #526579; font-size: 15px; }
+      .flow { fill: none; stroke: #65758b; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .flow-auth { fill: none; stroke: #7357b8; stroke-width: 3; stroke-dasharray: 8 7; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-purple); }
+      .ops-flow { fill: none; stroke: #7357b8; stroke-width: 3; stroke-dasharray: 8 7; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-purple); }
+      .card { fill: #fff; stroke-width: 1.5; filter: url(#shadow); }
+      .label-back { fill: #f7f9fc; stroke: #dbe3ec; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="2000" height="1320" fill="#f4f7fb"/>
+  <circle cx="1840" cy="95" r="150" fill="#f8991d" opacity=".07"/>
+  <circle cx="90" cy="1200" r="190" fill="#5275d8" opacity=".045"/>
+
+  <text class="title" x="60" y="72">Commerce Serverless AWS</text>
+  <text class="subtitle" x="60" y="108">Da navegação ao pedido confirmado, com processamento assíncrono e notificações independentes.</text>
+  <rect x="1480" y="48" width="455" height="42" rx="21" fill="#fff1dd" stroke="#f5d5a5"/>
+  <text x="1707" y="75" text-anchor="middle" fill="#9a5610" font-size="14" font-weight="750" letter-spacing="1">DESAFIO DE ESTÁGIO · COMPASS UOL</text>
+
+  <!-- Fluxos, atrás dos cartões -->
+  <path class="flow" d="M 300 390 H 326 V 438 H 355"/>
+  <path class="flow" d="M 500 515 V 585"/>
+  <path class="flow" d="M 300 352 H 326 V 218 H 355"/>
+  <path class="flow-auth" d="M 635 218 H 675 V 346 H 705"/>
+  <path class="flow" d="M 300 486 H 705"/>
+  <path class="flow" d="M 985 344 H 1020 V 212 H 1050"/>
+  <path class="flow" d="M 985 420 H 1050"/>
+  <path class="flow" d="M 985 486 H 1020 V 675 H 1050"/>
+  <path class="flow" d="M 1340 212 H 1410"/>
+  <path class="flow" d="M 1340 445 H 1410"/>
+  <path class="flow" d="M 1340 490 H 1380 V 682 H 1410"/>
+  <path class="flow" d="M 1680 445 H 1740"/>
+  <path class="flow" d="M 1850 510 V 600"/>
+  <path class="flow" d="M 1740 688 H 1680"/>
+  <path class="flow" d="M 1850 785 V 835"/>
+  <path class="ops-flow" d="M 1960 440 H 1980 V 1006 H 235 V 1080"/>
+  <path class="ops-flow" d="M 460 1130 H 535"/>
+  <path class="ops-flow" d="M 855 1130 H 930"/>
+  <path class="ops-flow" d="M 1390 1130 H 1325"/>
+
+  <!-- Navegador -->
+  <g>
+    <rect class="card" x="50" y="330" width="250" height="220" rx="18" stroke="#8bb5e8"/>
+    <rect x="50" y="348" width="7" height="184" rx="3.5" fill="#5275d8"/>
+    <circle cx="96" cy="374" r="23" fill="#e8f0ff"/>
+    <text class="badge-text" x="96" y="379" fill="#355bb4">WEB</text>
+    <text class="card-title" x="78" y="424">Navegador</text>
+    <text class="card-copy" x="78" y="454">Loja HTML, CSS e JavaScript</text>
+    <text class="card-copy" x="78" y="480">Login, catálogo e checkout</text>
+    <text class="card-copy" x="78" y="506">Recebe o status do pedido</text>
+  </g>
+
+  <!-- Identidade e hospedagem -->
+  <g>
+    <rect class="card" x="355" y="145" width="280" height="150" rx="17" stroke="#e6a6aa"/>
+    <rect x="355" y="162" width="7" height="116" rx="3.5" fill="#dd344c"/>
+    <circle cx="400" cy="186" r="22" fill="#fdebed"/>
+    <text class="badge-text" x="400" y="191" fill="#b4233c">ID</text>
+    <text class="card-title" x="432" y="192">Amazon Cognito</text>
+    <text class="card-copy" x="382" y="236">Cadastro, login e verificação</text>
+    <text class="card-copy" x="382" y="261">Emite JWT para rotas protegidas</text>
+  </g>
+  <g>
+    <rect class="card" x="355" y="370" width="280" height="145" rx="17" stroke="#c4b2e8"/>
+    <rect x="355" y="387" width="7" height="111" rx="3.5" fill="#7357b8"/>
+    <circle cx="400" cy="411" r="22" fill="#f0ebfb"/>
+    <text class="badge-text" x="400" y="416" fill="#6042a2">CDN</text>
+    <text class="card-title" x="432" y="417">Amazon CloudFront</text>
+    <text class="card-copy" x="382" y="462">Entrega o site por HTTPS</text>
+    <text class="card-copy" x="382" y="487">Acesso privado ao bucket S3</text>
+  </g>
+  <g>
+    <rect class="card" x="355" y="585" width="280" height="145" rx="17" stroke="#a8d4b8"/>
+    <rect x="355" y="602" width="7" height="111" rx="3.5" fill="#248a52"/>
+    <circle cx="400" cy="626" r="22" fill="#e7f6ec"/>
+    <text class="badge-text" x="400" y="631" fill="#207444">S3</text>
+    <text class="card-title" x="432" y="632">Amazon S3</text>
+    <text class="card-copy" x="382" y="677">Bucket privado do site</text>
+    <text class="card-copy" x="382" y="702">HTML, CSS, JavaScript e imagens</text>
+  </g>
+
+  <!-- API -->
+  <g>
+    <rect class="card" x="705" y="300" width="280" height="220" rx="18" stroke="#e7a8ce"/>
+    <rect x="705" y="319" width="7" height="182" rx="3.5" fill="#c22b83"/>
+    <circle cx="752" cy="344" r="23" fill="#fbe9f3"/>
+    <text class="badge-text" x="752" y="349" fill="#a5226e">API</text>
+    <text class="card-title" x="784" y="350">API Gateway</text>
+    <text class="card-copy" x="735" y="399">GET /products · público</text>
+    <text class="card-copy" x="735" y="431">POST /orders · Cognito</text>
+    <text class="card-copy" x="735" y="463">GET /orders/{orderId} · Cognito</text>
+    <text class="card-copy" x="735" y="493">CORS restrito à loja</text>
+  </g>
+
+  <!-- Lambdas -->
+  <g>
+    <rect class="card" x="1050" y="140" width="290" height="145" rx="17" stroke="#f0c48b"/>
+    <rect x="1050" y="157" width="7" height="111" rx="3.5" fill="#ed7100"/>
+    <circle cx="1096" cy="181" r="22" fill="#fff2e1"/>
+    <text class="badge-text" x="1096" y="186" fill="#b85800">λ</text>
+    <text class="card-title" x="1128" y="187">Lambda · catálogo</text>
+    <text class="card-copy" x="1078" y="232">Lista e organiza os produtos</text>
+    <text class="card-copy" x="1078" y="257">Lê a tabela Produtos</text>
+  </g>
+  <g>
+    <rect class="card" x="1050" y="365" width="290" height="165" rx="17" stroke="#f0c48b"/>
+    <rect x="1050" y="382" width="7" height="131" rx="3.5" fill="#ed7100"/>
+    <circle cx="1096" cy="406" r="22" fill="#fff2e1"/>
+    <text class="badge-text" x="1096" y="411" fill="#b85800">λ</text>
+    <text class="card-title" x="1128" y="412">Lambda · criar pedido</text>
+    <text class="card-copy" x="1078" y="457">Valida preços do catálogo</text>
+    <text class="card-copy" x="1078" y="482">Grava pedido e publica evento</text>
+  </g>
+  <g>
+    <rect class="card" x="1050" y="600" width="290" height="145" rx="17" stroke="#f0c48b"/>
+    <rect x="1050" y="617" width="7" height="111" rx="3.5" fill="#ed7100"/>
+    <circle cx="1096" cy="641" r="22" fill="#fff2e1"/>
+    <text class="badge-text" x="1096" y="646" fill="#b85800">λ</text>
+    <text class="card-title" x="1128" y="647">Lambda · consultar</text>
+    <text class="card-copy" x="1078" y="692">Busca o pedido solicitado</text>
+    <text class="card-copy" x="1078" y="717">Confere o usuário proprietário</text>
+  </g>
+
+  <!-- Dados e eventos -->
+  <g>
+    <rect class="card" x="1410" y="140" width="270" height="145" rx="17" stroke="#aebaf0"/>
+    <rect x="1410" y="157" width="7" height="111" rx="3.5" fill="#4053d6"/>
+    <circle cx="1455" cy="181" r="22" fill="#ecefff"/>
+    <text class="badge-text" x="1455" y="186" fill="#3344bd">DB</text>
+    <text class="card-title" x="1487" y="187">DynamoDB</text>
+    <text class="card-copy" x="1438" y="232">Produtos e preços</text>
+    <text class="card-copy" x="1438" y="257">Valores em centavos</text>
+  </g>
+  <g>
+    <rect class="card" x="1410" y="365" width="270" height="145" rx="17" stroke="#e7a8ce"/>
+    <rect x="1410" y="382" width="7" height="111" rx="3.5" fill="#c22b83"/>
+    <circle cx="1455" cy="406" r="22" fill="#fbe9f3"/>
+    <text class="badge-text" x="1455" y="411" fill="#a5226e">SNS</text>
+    <text class="card-title" x="1487" y="412">Amazon SNS</text>
+    <text class="card-copy" x="1438" y="457">Tópico OrderCreated</text>
+    <text class="card-copy" x="1438" y="482">Publica eventos de pedido</text>
+  </g>
+  <g>
+    <rect class="card" x="1410" y="600" width="270" height="165" rx="17" stroke="#aebaf0"/>
+    <rect x="1410" y="617" width="7" height="131" rx="3.5" fill="#4053d6"/>
+    <circle cx="1455" cy="641" r="22" fill="#ecefff"/>
+    <text class="badge-text" x="1455" y="646" fill="#3344bd">DB</text>
+    <text class="card-title" x="1487" y="647">DynamoDB</text>
+    <text class="card-copy" x="1438" y="692">Pedidos e status</text>
+    <text class="card-copy" x="1438" y="717">Proprietário e envios registrados</text>
+  </g>
+  <g>
+    <rect class="card" x="1740" y="365" width="220" height="145" rx="17" stroke="#e7a8ce"/>
+    <rect x="1740" y="382" width="7" height="111" rx="3.5" fill="#c22b83"/>
+    <circle cx="1785" cy="406" r="22" fill="#fbe9f3"/>
+    <text class="badge-text" x="1785" y="411" fill="#a5226e">SQS</text>
+    <text class="card-title" x="1817" y="412">Amazon SQS</text>
+    <text class="card-copy" x="1768" y="457">Fila de pedidos</text>
+    <text class="card-copy" x="1768" y="482">Entrega evento à Lambda</text>
+  </g>
+  <g>
+    <rect class="card" x="1740" y="600" width="220" height="185" rx="17" stroke="#f0c48b"/>
+    <rect x="1740" y="617" width="7" height="151" rx="3.5" fill="#ed7100"/>
+    <circle cx="1785" cy="641" r="22" fill="#fff2e1"/>
+    <text class="badge-text" x="1785" y="646" fill="#b85800">λ</text>
+    <text class="card-title" x="1817" y="647">Lambda</text>
+    <text class="card-copy" x="1768" y="692">Confirma o pedido</text>
+    <text class="card-copy" x="1768" y="717">e registra o status</text>
+    <text class="card-copy" x="1768" y="747">E-mails independentes</text>
+  </g>
+  <g>
+    <rect class="card" x="1740" y="835" width="220" height="145" rx="17" stroke="#e6a6aa"/>
+    <rect x="1740" y="852" width="7" height="111" rx="3.5" fill="#dd344c"/>
+    <circle cx="1785" cy="876" r="22" fill="#fdebed"/>
+    <text class="badge-text" x="1785" y="881" fill="#b4233c">SES</text>
+    <text class="card-title" x="1817" y="882">Amazon SES</text>
+    <text class="card-copy" x="1768" y="927">Recibo + confirmação</text>
+    <text class="card-copy" x="1768" y="952">Remetente verificado</text>
+  </g>
+
+  <!-- Operação -->
+  <rect x="55" y="1045" width="1900" height="175" rx="22" fill="#fff" stroke="#d9e1eb" stroke-width="1.5"/>
+  <text class="eyebrow" x="90" y="1075">OBSERVABILIDADE E CUSTO</text>
+  <g>
+    <rect x="90" y="1090" width="370" height="100" rx="15" fill="#fbf8ff" stroke="#c6b7e7" stroke-width="1.5"/>
+    <circle cx="127" cy="1130" r="20" fill="#eee8fb"/>
+    <text class="badge-text" x="127" y="1135" fill="#6042a2">CW</text>
+    <text class="card-title" x="158" y="1137">Amazon CloudWatch</text>
+    <text class="card-copy" x="112" y="1171">Alarme se a fila passar de 5 min</text>
+  </g>
+  <g>
+    <rect x="535" y="1090" width="320" height="100" rx="15" fill="#fff6fb" stroke="#e7a8ce" stroke-width="1.5"/>
+    <circle cx="572" cy="1130" r="20" fill="#fbe9f3"/>
+    <text class="badge-text" x="572" y="1135" fill="#a5226e">SNS</text>
+    <text class="card-title" x="603" y="1137">SNS · operação</text>
+    <text class="card-copy" x="557" y="1171">Recebe o alarme da fila</text>
+  </g>
+  <g>
+    <rect x="930" y="1090" width="395" height="100" rx="15" fill="#f4f8ff" stroke="#b9cbe6" stroke-width="1.5"/>
+    <circle cx="967" cy="1130" r="20" fill="#e8f0ff"/>
+    <text class="badge-text" x="967" y="1135" fill="#355bb4">@</text>
+    <text class="card-title" x="998" y="1137">E-mail de operação</text>
+    <text class="card-copy" x="952" y="1171">Assinatura SNS precisa ser confirmada</text>
+  </g>
+  <g>
+    <rect x="1390" y="1090" width="410" height="100" rx="15" fill="#fff7ed" stroke="#f0c48b" stroke-width="1.5"/>
+    <circle cx="1427" cy="1130" r="20" fill="#fff0d9"/>
+    <text class="badge-text" x="1427" y="1135" fill="#a95300">$</text>
+    <text class="card-title" x="1458" y="1137">AWS Budgets</text>
+    <text class="card-copy" x="1412" y="1171">Alertas mensais: US$ 10 · 15 · 19,50</text>
+  </g>
+
+  <!-- Deploy e legendas -->
+  <rect x="55" y="1240" width="1900" height="55" rx="15" fill="#eaf0f7"/>
+  <text x="90" y="1275" fill="#354b63" font-size="16" font-weight="700">AWS CDK + CloudFormation</text>
+  <text x="375" y="1275" fill="#526579" font-size="15">Define e implanta os recursos AWS do diagrama.</text>
+  <line x1="900" y1="1267" x2="953" y2="1267" stroke="#65758b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="975" y="1275" fill="#526579" font-size="15">Fluxo de dados e eventos</text>
+  <line x1="1245" y1="1267" x2="1298" y2="1267" stroke="#7357b8" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrow-purple)"/>
+  <text x="1320" y="1275" fill="#526579" font-size="15">Autorização e monitoramento</text>
+</svg>

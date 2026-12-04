@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Hardware para montar seu próximo setup." />
+    <meta name="theme-color" content="#101113" />
+    <title>Nexus Hardware</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Nexus Hardware, início">
+        NEXUS<span>HARDWARE</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#catalogo">Componentes</a>
+        <a href="#catalogo" data-nav-category="CPU">Processadores</a>
+        <a href="#catalogo" data-nav-category="Placa-mãe">Placas-mãe</a>
+      </nav>
+
+      <div class="nav-actions" role="group" aria-label="Ações da conta e do carrinho">
+        <button
+          class="cart-trigger"
+          id="cart-trigger"
+          type="button"
+          aria-label="Abrir carrinho, 0 itens"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="cart-overlay"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3.5 4.5h2l2.1 10.1a1.7 1.7 0 0 0 1.7 1.35h8.2a1.7 1.7 0 0 0 1.65-1.3l1.35-6.4H6.1"
+            ></path>
+            <circle cx="9.5" cy="19.3" r="1.1"></circle>
+            <circle cx="17.2" cy="19.3" r="1.1"></circle>
+          </svg>
+          <span class="cart-count hidden" id="cart-count" aria-hidden="true">0</span>
+        </button>
+
+        <div class="account" id="account-area">
+          <button
+            class="account-trigger"
+            id="account-trigger"
+            type="button"
+            aria-label="Abrir menu de conta"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="auth-popover"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5.5 20c.4-3.3 2.8-5.2 6.5-5.2s6.1 1.9 6.5 5.2"></path>
+            </svg>
+          </button>
+
+          <section
+            class="auth-popover hidden"
+            id="auth-popover"
+            role="dialog"
+            aria-labelledby="auth-title"
+            aria-hidden="true"
+          >
+            <div class="popover-heading">
+              <div>
+                <p class="eyebrow">ÁREA DO CLIENTE</p>
+                <h2 id="auth-title">Acesse sua conta</h2>
+              </div>
+              <button
+                type="button"
+                class="icon-button popover-close"
+                id="close-auth"
+                aria-label="Fechar menu de conta"
+              >
+                ×
+              </button>
+            </div>
+
+            <p class="popover-copy">Entre para finalizar a compra e acompanhar seus pedidos.</p>
+
+            <form id="auth-form" class="form-grid">
+              <label>
+                E-mail
+                <input
+                  id="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="voce@email.com"
+                  required
+                />
+              </label>
+              <label>
+                Senha
+                <input
+                  id="password"
+                  type="password"
+                  autocomplete="current-password"
+                  minlength="10"
+                  placeholder="Mínimo de 10 caracteres"
+                  required
+                />
+              </label>
+              <label id="code-field" class="hidden">
+                Código de verificação
+                <input
+                  id="verification-code"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  placeholder="Código enviado por e-mail"
+                />
+              </label>
+              <div class="button-row">
+                <button type="submit" id="login-button">Entrar</button>
+                <button type="button" class="secondary" id="signup-button">Criar conta</button>
+                <button type="button" class="secondary hidden" id="confirm-button">
+                  Confirmar cadastro
+                </button>
+              </div>
+              <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+            </form>
+            <button type="button" class="logout-button hidden" id="logout-button">
+              Sair da conta
+            </button>
+          </section>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            HARDWARE PARA IR ALÉM
+          </p>
+          <h1 id="hero-title">
+            Seu próximo<br />
+            <span>upgrade começa aqui.</span>
+          </h1>
+          <p>Performance de verdade para a máquina que você quer montar.</p>
+          <a class="hero-cta" href="#catalogo">
+            Explorar componentes <span aria-hidden="true">↘</span>
+          </a>
+          <div class="hero-specs">
+            <span>CPUs selecionadas</span>
+            <i aria-hidden="true"></i>
+            <span>Plataformas AM5 e LGA1851</span>
+          </div>
+        </div>
+
+        <div class="hero-product" aria-label="AMD Ryzen 7 9800X3D">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <img
+            src="https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2900400-ryzen-7-9800x3d-product.jpg"
+            alt="Processador AMD Ryzen 7 9800X3D"
+            fetchpriority="high"
+          />
+          <span class="hero-product-label"> AMD RYZEN 7 <strong>9800X3D</strong> </span>
+          <span class="hero-index">01 <i>/</i> 10</span>
+        </div>
+        <div class="hero-side-label" aria-hidden="true">NEXUS COMPONENT SERIES</div>
+      </section>
+
+      <section id="catalogo" class="catalog-section" aria-labelledby="products-title">
+        <div class="catalog-title-row">
+          <div>
+            <p class="eyebrow">ESCOLHA SUA PRÓXIMA PEÇA</p>
+            <h2 id="products-title">Componentes em destaque<span>.</span></h2>
+          </div>
+          <p class="catalog-count" id="catalog-count">10 COMPONENTES</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filters" role="group" aria-label="Filtrar produtos">
+            <button class="filter-button active" data-category="Todos">Todos</button>
+            <button class="filter-button" data-category="CPU">Processadores</button>
+            <button class="filter-button" data-category="Placa-mãe">Placas-mãe</button>
+          </div>
+          <label class="search-label">
+            <span class="visually-hidden">Buscar produto</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.3"></circle>
+              <path d="m15.5 15.5 4.3 4.3"></path>
+            </svg>
+            <input id="product-search" type="search" placeholder="Buscar componentes..." />
+          </label>
+        </div>
+        <p id="catalog-message" class="catalog-message" aria-live="polite"></p>
+        <div id="products" class="products-grid"></div>
+      </section>
+
+      <section id="order-panel" class="order-panel hidden" aria-labelledby="order-title">
+        <div>
+          <p class="eyebrow">STATUS DO PEDIDO</p>
+          <h2 id="order-title">Acompanhe sua compra</h2>
+          <p id="order-status" class="muted" aria-live="polite"></p>
+        </div>
+        <button id="refresh-order" class="secondary">Atualizar status</button>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#top">NEXUS<span>HARDWARE</span></a>
+      <span>Hardware para o próximo nível.</span>
+      <a href="#top">Voltar ao topo ↑</a>
+    </footer>
+
+    <div class="cart-overlay hidden" id="cart-overlay" aria-hidden="true">
+      <section
+        class="cart-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-title"
+        tabindex="-1"
+      >
+        <header class="cart-dialog-header">
+          <div>
+            <p class="eyebrow">PRONTO PARA MONTAR?</p>
+            <h2 id="cart-title">Seu carrinho<span>.</span></h2>
+          </div>
+          <div class="cart-header-actions">
+            <span id="cart-item-count" class="cart-mark">0 ITENS</span>
+            <button
+              type="button"
+              class="icon-button cart-close"
+              id="close-cart"
+              aria-label="Fechar carrinho"
+            >
+              ×
+            </button>
+          </div>
+        </header>
+
+        <div class="cart-dialog-body">
+          <div class="cart-content">
+            <p class="cart-list-heading">
+              SELEÇÃO DE COMPONENTES
+              <span id="cart-list-subtitle">0 itens</span>
+            </p>
+            <div id="cart-empty" class="cart-empty-state">
+              <div class="empty-cart-icon" aria-hidden="true">⌑</div>
+              <h3>Seu setup começa com uma escolha.</h3>
+              <p>Adicione um componente ao carrinho para começar sua montagem.</p>
+              <button type="button" class="continue-shopping" id="continue-shopping">
+                Explorar componentes <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div id="cart-items" class="cart-items"></div>
+          </div>
+
+          <aside class="cart-checkout" aria-label="Resumo do pedido">
+            <p class="eyebrow">RESUMO DO PEDIDO</p>
+            <div class="checkout-line">
+              <span>Itens</span>
+              <span id="cart-summary-count">0</span>
+            </div>
+            <div class="checkout-line">
+              <span>Entrega</span>
+              <span class="muted">Calculada depois</span>
+            </div>
+            <div class="checkout-total">
+              <span>Subtotal demonstrativo</span>
+              <strong id="cart-total">R$ 0,00</strong>
+            </div>
+            <button id="checkout-button" class="checkout-button">
+              Finalizar pedido <span aria-hidden="true">→</span>
+            </button>
+            <p id="checkout-message" class="message" role="status" aria-live="polite"></p>
+            <p class="checkout-note">
+              Valores demonstrativos. O pagamento não é processado nesta loja.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

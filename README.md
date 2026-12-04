@@ -1,71 +1,66 @@
 # Commerce Serverless AWS
 
-Loja demonstrativa construída com HTML, CSS e JavaScript, Cognito, API Gateway, Lambda, DynamoDB, SNS, SQS, SES, S3, CloudFront e AWS CDK.
+## Sobre o projeto
 
-## Como o fluxo funciona
+Este projeto foi desenvolvido como solução para o **Desafio 1 do programa de estágio da Compass UOL**. É uma loja demonstrativa criada para praticar uma arquitetura serverless na AWS, do catálogo ao processamento assíncrono de pedidos.
 
-1. CloudFront entrega os arquivos estáticos armazenados no bucket S3 privado.
-2. O cliente cria uma conta ou entra pelo Cognito. O Cognito envia um código de verificação por e-mail.
-3. O site consulta `GET /products` no API Gateway. Uma Lambda lê o catálogo no DynamoDB.
-4. Para criar um pedido, o site envia o token do Cognito para `POST /orders`. A Lambda valida o usuário, busca os preços no catálogo, grava o pedido e publica `OrderCreated` no SNS.
-5. O SNS entrega o evento para a fila SQS. A Lambda consumidora atualiza o pedido e envia os e-mails de recebimento e processamento pelo SES.
-6. O cliente consulta `GET /orders/{orderId}`. A API só retorna o pedido ao usuário que o criou.
+O checkout é apenas demonstrativo: não processa pagamentos nem controla estoque, e os preços são ilustrativos.
 
-O CDK descreve e provisiona todos os recursos. A fila não tem DLQ nesta versão: mensagens com falha são tentadas novamente e podem permanecer até expirar. Erros ficam nos logs do CloudWatch.
+## Arquitetura
 
-## Pré-requisitos
+![Diagrama da arquitetura Commerce Serverless AWS](docs/architecture.png)
+
+### Serviços utilizados
+
+- **Amazon S3 e Amazon CloudFront** — armazenam e entregam o site estático por HTTPS.
+- **Amazon Cognito** — cadastro, login e tokens de autenticação.
+- **Amazon API Gateway** — expõe a API do catálogo e dos pedidos.
+- **AWS Lambda** — lista produtos, cria e consulta pedidos e processa eventos.
+- **Amazon DynamoDB** — persiste catálogo, pedidos e registros das notificações.
+- **Amazon SNS e Amazon SQS** — publicam e enfileiram eventos de pedidos para processamento assíncrono.
+- **Amazon SES** — envia os e-mails de recebimento e confirmação do pedido.
+- **Amazon CloudWatch** — monitora a idade da fila e aciona alertas operacionais via SNS.
+- **AWS Budgets** — monitora o custo total da conta (orçamento mensal de **US$ 20**) e alerta em **US$ 10, US$ 15 e US$ 19,50**. O orçamento não limita nem interrompe gastos.
+- **AWS CDK** — descreve e provisiona a infraestrutura.
+
+O pedido é confirmado independentemente do envio dos e-mails. As duas notificações são tentadas em paralelo; uma falha de e-mail não desfaz nem bloqueia a confirmação.
+
+## Configuração e deploy
+
+### Requisitos
 
 - Node.js 24 ou superior e npm.
-- AWS CLI configurado com credenciais autorizadas para criar os recursos do stack.
-- AWS CDK bootstrap concluído uma vez na conta e região escolhidas.
-- Um endereço remetente verificado no Amazon SES. No modo sandbox, cada destinatário de teste também precisa estar verificado.
+- Credenciais temporárias da AWS com permissão para provisionar os recursos do projeto.
+- E-mail remetente verificado no SES na mesma região do stack. Enquanto a conta estiver no sandbox do SES, os destinatários também precisam estar verificados.
+- Endereço de e-mail para alertas de custo e operação (a assinatura SNS precisa ser confirmada).
 
-## Instalação e implantação
+Não é necessário instalar a AWS CLI: o script usa o AWS CDK incluído nas dependências do projeto.
+
+### Instalar e publicar
 
 ```bash
 npm install
-npm run build
-npx cdk bootstrap aws://ACCOUNT_ID/REGION
-npm run build:frontend
-npx cdk deploy --parameters CommerceStack:VerifiedSenderEmail=remetente-verificado@exemplo.com
+npx playwright install chromium # uma vez, para executar os testes de interface
+./deploy.sh
 ```
 
-O deploy cria o orçamento mensal da conta inteira, com alertas de custo real nos limites de US$ 10, US$ 15 e US$ 19,50 enviados para `abdonwmq@gmail.com`. Os alertas notificam, mas não interrompem serviços nem bloqueiam cobranças.
+Se `.env` ainda não existir, `deploy.sh` cria o arquivo a partir de `.env.example` e solicita os valores não configurados; as credenciais temporárias são solicitadas sem exibição. Configure a região, o remetente SES verificado e o e-mail de alertas. O arquivo `.env` é ignorado pelo Git: nunca o adicione ao repositório.
 
-Também é criada uma assinatura de e-mail SNS para alertas operacionais da fila; confirme a assinatura no e-mail que a AWS enviar. Um alarme avisa se uma mensagem ficar mais de cinco minutos aguardando processamento.
+O script executa os testes, compila o frontend, prepara a região para o CDK, publica o stack e insere os dez produtos de demonstração. As credenciais temporárias precisam estar válidas durante a execução.
 
-Ao final, anote `StorefrontUrl`, `ApiUrl` e `ProductsTableName` exibidos pelo CDK. Cadastre os produtos de demonstração:
+## Comandos úteis
 
 ```bash
+npm test                       # lint, formatação, build e todas as suítes de teste
+npm run test:unit              # testes das funções e regras de negócio
+npm run test:infra             # testes da infraestrutura CDK
+npm run test:e2e               # testes da loja no Chromium
+npm run build                  # verifica os tipos TypeScript
+npm run build:frontend         # gera frontend/app.js
+npx cdk synth                  # sintetiza o template CloudFormation
+npx cdk diff                   # mostra diferenças para a AWS
 npm run seed:products -- NOME_DA_TABELA
+npx cdk destroy                # remove o stack e os dados dos recursos
 ```
 
-Abra `StorefrontUrl`, crie uma conta e confirme o código recebido. O fluxo SES para pedidos envia para o endereço verificado da conta. Para enviar para clientes arbitrários, verifique um domínio remetente e solicite ao SES acesso de produção.
-
-## Desenvolvimento
-
-```bash
-npm run build
-npm run build:frontend
-npx cdk synth
-npx cdk diff
-```
-
-## Limpeza
-
-Quando terminar a demonstração, exclua os recursos do stack para evitar custos residuais:
-
-```bash
-npx cdk destroy
-```
-
-O bucket, a distribuição, as tabelas, a fila, o user pool e o orçamento são removidos com o stack. A propagação da exclusão da distribuição CloudFront pode levar alguns minutos.
-
-## Escopo da demonstração
-
-- O checkout cria pedidos demonstrativos, sem pagamento real nem controle de estoque.
-- O catálogo inicial é inserido pelo script de seed.
-- O seed contém dez modelos reais de CPUs e placas-mãe, com links de imagem e páginas de referência dos fabricantes/lojas; os valores em reais são ilustrativos.
-- Cognito protege criação e consulta dos pedidos; a leitura do catálogo é pública.
-- Preços são armazenados em centavos e calculados no backend.
-- O orçamento cobre todos os custos da conta AWS, inclusive recursos que não pertencem a este projeto.
+Os testes usam serviços simulados: não implantam recursos nem enviam e-mails reais. Confirme também no e-mail recebido da AWS a assinatura SNS de alertas operacionais. Ao destruir o stack, seus recursos e dados são removidos.

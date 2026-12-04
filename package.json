@@ -1,0 +1,41 @@
+{
+  "name": "commerce-serverless-aws",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit",
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "build:frontend": "esbuild frontend/src/app.js --bundle --platform=browser --define:global=globalThis --outfile=frontend/app.js",
+    "deploy": "npm run build:frontend && cdk deploy",
+    "seed:products": "ts-node scripts/seed-products.ts",
+    "lint": "oxlint --deny-warnings bin backend lib scripts tests frontend/src playwright.config.js",
+    "lint:fix": "oxlint --fix bin backend lib scripts tests frontend/src playwright.config.js",
+    "format": "oxfmt --ignore-path .oxfmtignore",
+    "format:check": "oxfmt --check --ignore-path .oxfmtignore",
+    "test:unit": "node --require ts-node/register --test tests/unit/*.test.js",
+    "test:infra": "node --require ts-node/register tests/infra/commerce-stack.test.js",
+    "test:e2e": "npm run build:frontend && playwright test",
+    "test": "npm run lint && npm run format:check && npm run build && npm run test:unit && npm run test:infra && npm run test:e2e"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.758.0",
+    "@aws-sdk/client-ses": "^3.1184.0",
+    "@aws-sdk/client-sns": "^3.758.0",
+    "@aws-sdk/lib-dynamodb": "^3.758.0",
+    "amazon-cognito-identity-js": "^6.3.15",
+    "aws-cdk-lib": "^2.180.0",
+    "constructs": "^10.4.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/aws-lambda": "^8.10.147",
+    "@types/node": "^22.13.4",
+    "aws-cdk": "^2.180.0",
+    "esbuild": "^0.25.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}

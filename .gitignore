@@ -1,0 +1,9 @@
+node_modules/
+cdk.out/
+dist/
+playwright-report/
+test-results/
+cdk-outputs.json
+.env
+frontend/app.js
+.DS_Store
