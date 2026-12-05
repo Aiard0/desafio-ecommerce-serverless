@@ -1,5 +1,7 @@
 # Commerce Serverless AWS
 
+> **Acesse a loja:** [https://d2vk3xtqxhv3zr.cloudfront.net/](https://d2vk3xtqxhv3zr.cloudfront.net/)
+
 ## Sobre o projeto
 
 Este projeto foi desenvolvido como solução para o **Desafio 1 do programa de estágio da Compass UOL**. É uma loja demonstrativa criada para praticar uma arquitetura serverless na AWS, do catálogo ao processamento assíncrono de pedidos.
